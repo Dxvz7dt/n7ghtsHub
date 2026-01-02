@@ -1,0 +1,283 @@
+-- =========================================
+-- N7ghst hub | MODIFIED
+-- LocalScript | Place in StarterGui or CoreGui
+-- =========================================
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local StarterGui = game:GetService("StarterGui")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+local DISCORD_LINK = "https://discord.gg/Y5dZAYxHN"
+
+-- ======================
+-- Helper function
+-- ======================
+local function getHRP()
+    local c = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    return c:WaitForChild("HumanoidRootPart")
+end
+
+-- ======================
+-- Remove old GUIs
+-- ======================
+for _, guiName in ipairs({"ClarsKeyUI","ClarsInstaTPUI","ClarsBlockerUI"}) do
+    local old = CoreGui:FindFirstChild(guiName)
+    if old then old:Destroy() end
+end
+
+-- ======================
+-- Key System GUI
+-- ======================
+local KeyGui = Instance.new("ScreenGui")
+KeyGui.Name = "ClarsKeyUI"
+KeyGui.ResetOnSpawn = false
+KeyGui.Parent = CoreGui
+
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Size = UDim2.fromOffset(300,200)
+KeyFrame.Position = UDim2.fromScale(0.5,0.5) - UDim2.fromOffset(150,100)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(15,15,15)
+KeyFrame.BorderSizePixel = 0
+KeyFrame.Active = true
+KeyFrame.Parent = KeyGui
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0,14)
+Instance.new("UIStroke", KeyFrame).Color = Color3.fromRGB(200,50,50)
+
+local Title = Instance.new("TextLabel", KeyFrame)
+Title.Size = UDim2.new(1,0,0,36)
+Title.BackgroundTransparency = 1
+Title.Text = "N7ghst hub"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+Title.TextColor3 = Color3.fromRGB(255,80,80)
+
+local KeyBox = Instance.new("TextBox", KeyFrame)
+KeyBox.Size = UDim2.new(1,-40,0,30)
+KeyBox.Position = UDim2.fromOffset(20,50)
+KeyBox.PlaceholderText = "Enter key..."
+KeyBox.Text = ""
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextSize = 14
+KeyBox.TextColor3 = Color3.new(1,1,1)
+KeyBox.BackgroundColor3 = Color3.fromRGB(30,30,30)
+KeyBox.BorderSizePixel = 0
+KeyBox.Parent = KeyFrame
+Instance.new("UICorner", KeyBox).CornerRadius = UDim.new(0,8)
+
+local KeyBtn = Instance.new("TextButton", KeyFrame)
+KeyBtn.Size = UDim2.new(1,-40,0,35)
+KeyBtn.Position = UDim2.fromOffset(20,95)
+KeyBtn.Text = "VERIFY KEY"
+KeyBtn.Font = Enum.Font.GothamBold
+KeyBtn.TextSize = 14
+KeyBtn.TextColor3 = Color3.new(1,1,1)
+KeyBtn.BackgroundColor3 = Color3.fromRGB(120,30,30)
+KeyBtn.Parent = KeyFrame
+Instance.new("UICorner", KeyBtn).CornerRadius = UDim.new(0,8)
+
+local GetKeyBtn = Instance.new("TextButton", KeyFrame)
+GetKeyBtn.Size = UDim2.new(1,-40,0,35)
+GetKeyBtn.Position = UDim2.fromOffset(20,140)
+GetKeyBtn.Text = "JOIN DISCORD FOR KEY"
+GetKeyBtn.Font = Enum.Font.GothamBold
+GetKeyBtn.TextSize = 14
+GetKeyBtn.TextColor3 = Color3.new(1,1,1)
+GetKeyBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+GetKeyBtn.Parent = KeyFrame
+Instance.new("UICorner", GetKeyBtn).CornerRadius = UDim.new(0,8)
+
+-- ======================
+-- INSTA TP UI
+-- ======================
+local InstaGui = Instance.new("ScreenGui")
+InstaGui.Name = "ClarsInstaTPUI"
+InstaGui.ResetOnSpawn = false
+InstaGui.Parent = CoreGui
+InstaGui.Enabled = false
+
+local InstaFrame = Instance.new("Frame")
+InstaFrame.Size = UDim2.fromOffset(260,160)
+InstaFrame.Position = UDim2.fromScale(0.3,0.4)
+InstaFrame.BackgroundColor3 = Color3.fromRGB(15,15,15)
+InstaFrame.Active = true
+InstaFrame.Parent = InstaGui
+Instance.new("UICorner", InstaFrame).CornerRadius = UDim.new(0,14)
+Instance.new("UIStroke", InstaFrame).Color = Color3.fromRGB(200,50,50)
+
+local TitleInsta = Instance.new("TextLabel", InstaFrame)
+TitleInsta.Size = UDim2.new(1,0,0,36)
+TitleInsta.BackgroundTransparency = 1
+TitleInsta.Text = "N7ghst hub"
+TitleInsta.Font = Enum.Font.GothamBold
+TitleInsta.TextSize = 18
+TitleInsta.TextColor3 = Color3.fromRGB(255,80,80)
+
+local SaveBtn = Instance.new("TextButton", InstaFrame)
+SaveBtn.Size = UDim2.new(1,-40,0,40)
+SaveBtn.Position = UDim2.fromOffset(20,50)
+SaveBtn.Text = "SAVE POSITION"
+SaveBtn.Font = Enum.Font.GothamBold
+SaveBtn.TextColor3 = Color3.new(1,1,1)
+SaveBtn.BackgroundColor3 = Color3.fromRGB(120,30,30)
+SaveBtn.Parent = InstaFrame
+Instance.new("UICorner", SaveBtn).CornerRadius = UDim.new(0,10)
+
+local TPBtn = Instance.new("TextButton", InstaFrame)
+TPBtn.Size = UDim2.new(1,-40,0,40)
+TPBtn.Position = UDim2.fromOffset(20,100)
+TPBtn.Text = "INSTA TP"
+TPBtn.Font = Enum.Font.GothamBold
+TPBtn.TextColor3 = Color3.new(1,1,1)
+TPBtn.BackgroundColor3 = Color3.fromRGB(120,30,30)
+TPBtn.Parent = InstaFrame
+Instance.new("UICorner", TPBtn).CornerRadius = UDim.new(0,10)
+
+-- ======================
+-- BLOCKER UI
+-- ======================
+local BlockGui = Instance.new("ScreenGui")
+BlockGui.Name = "ClarsBlockerUI"
+BlockGui.ResetOnSpawn = false
+BlockGui.Parent = CoreGui
+BlockGui.Enabled = false
+
+local FrameB = Instance.new("Frame")
+FrameB.Size = UDim2.fromOffset(300,360)
+FrameB.Position = UDim2.fromScale(0.6,0.4)
+FrameB.BackgroundColor3 = Color3.fromRGB(15,15,15)
+FrameB.Active = true
+FrameB.Parent = BlockGui
+Instance.new("UICorner", FrameB).CornerRadius = UDim.new(0,14)
+Instance.new("UIStroke", FrameB).Color = Color3.fromRGB(200,50,50)
+
+local TitleB = Instance.new("TextLabel", FrameB)
+TitleB.Size = UDim2.new(1,0,0,36)
+TitleB.BackgroundTransparency = 1
+TitleB.Text = "N7ghst hub"
+TitleB.Font = Enum.Font.GothamBold
+TitleB.TextSize = 18
+TitleB.TextColor3 = Color3.fromRGB(255,80,80)
+
+local List = Instance.new("ScrollingFrame", FrameB)
+List.Position = UDim2.new(0,10,0,45)
+List.Size = UDim2.new(1,-20,1,-55)
+List.BackgroundTransparency = 1
+List.AutomaticCanvasSize = Enum.AutomaticSize.Y
+List.ScrollBarThickness = 4
+List.Parent = FrameB
+Instance.new("UIListLayout", List).Padding = UDim.new(0,6)
+
+-- ======================
+-- Logic Functions
+-- ======================
+local PERMANENT_KEY = "HubVip1.0"
+local savedPosition
+
+local function checkKey(inputKey)
+    local cleanInput = string.gsub(inputKey, "%s+", "")
+    return cleanInput == PERMANENT_KEY
+end
+
+local function refresh()
+    for _, c in ipairs(List:GetChildren()) do if c:IsA("TextButton") then c:Destroy() end end
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer then
+            local btn = Instance.new("TextButton", List)
+            btn.Size = UDim2.new(1,0,0,36)
+            btn.BackgroundColor3 = Color3.fromRGB(25,25,25)
+            btn.Text = plr.Name
+            btn.Font = Enum.Font.Gotham
+            btn.TextColor3 = Color3.new(1,1,1)
+            Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
+            btn.MouseButton1Click:Connect(function()
+                StarterGui:SetCore("PromptBlockPlayer", plr)
+            end)
+        end
+    end
+end
+
+-- ======================
+-- Connections
+-- ======================
+GetKeyBtn.MouseButton1Click:Connect(function()
+    setclipboard(DISCORD_LINK)
+    GetKeyBtn.Text = "COPIED LINK!"
+    task.wait(2)
+    GetKeyBtn.Text = "JOIN DISCORD FOR KEY"
+end)
+
+SaveBtn.MouseButton1Click:Connect(function()
+    local ok, hrp = pcall(getHRP)
+    if ok then
+        savedPosition = hrp.Position
+        SaveBtn.Text = "SAVED!"
+        task.delay(1, function() SaveBtn.Text = "SAVE POSITION" end)
+    end
+end)
+
+TPBtn.MouseButton1Click:Connect(function()
+    if not savedPosition then return end
+    local ok, hrp = pcall(getHRP)
+    if ok then hrp.CFrame = CFrame.new(savedPosition) end
+end)
+
+KeyBtn.MouseButton1Click:Connect(function()
+    if checkKey(KeyBox.Text) then
+        KeyBtn.Text = "SUCCESS"
+        KeyBtn.BackgroundColor3 = Color3.fromRGB(50,150,50)
+        task.wait(0.5)
+        KeyGui:Destroy()
+        InstaGui.Enabled = true
+        BlockGui.Enabled = true
+    else
+        KeyBtn.Text = "INVALID KEY"
+        KeyBtn.BackgroundColor3 = Color3.fromRGB(150, 50, 50)
+        task.wait(1)
+        KeyBtn.Text = "VERIFY KEY"
+        KeyBtn.BackgroundColor3 = Color3.fromRGB(120,30,30)
+    end
+end)
+
+-- Draggable logic (Improved)
+local function makeDraggable(frame)
+    local dragging, dragInput, dragStart, startPos
+
+    local function update(input)
+        local delta = input.Position - dragStart
+        frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = frame.Position
+
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                end
+            end)
+        end
+    end)
+
+    frame.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end)
+
+    UIS.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            update(input)
+        end
+    end)
+end
+
+makeDraggable(KeyFrame); makeDraggable(InstaFrame); makeDraggable(FrameB)
+refresh()
+Players.PlayerAdded:Connect(refresh)
+Players.PlayerRemoving:Connect(refresh)
